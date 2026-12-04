@@ -119,6 +119,7 @@ section{padding:34px 0 10px}
 /* footer */
 .info-grid{display:grid;gap:12px}
 @media(min-width:760px){.info-grid{grid-template-columns:1fr 1fr 1fr}}
+.ic{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}.ic img{width:56px;height:56px;object-fit:contain;flex:none;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.35))}.ic b{color:#fff!important;font-size:17px}.ic.sea{background:#1b7f9b;border-color:#0f4c5f}.ic.wag{background:#1fa855;border-color:#0d5c2d;font-weight:800}.ic.wag:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--shadow)}[data-theme=night] .ic.sea{background:#14647c;border-color:#7fd0e6}[data-theme=night] .ic.wag{background:#188a45;border-color:#8be0ac}
 .ic{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:14px;box-shadow:4px 4px 0 var(--shadow)}
 .ic b{display:block;margin-bottom:4px;color:var(--acc)}
 .note{margin:26px 0 40px;font-size:13px;color:var(--mute);text-align:center;line-height:1.6}
@@ -187,9 +188,9 @@ section{padding:34px 0 10px}
   <section id="find">
     <h2 class="sec-t" data-i="fT"></h2>
     <div class="info-grid" style="margin-top:14px">
-      <div class="ic"><b data-i="f1"></b><span data-i="f1v"></span></div>
-      <div class="ic"><b data-i="f2"></b><span data-i="f2v"></span><br><span data-i="f2w"></span></div>
-      <div class="ic"><b data-i="f3"></b><a href="https://wa.me/972528018808" target="_blank" rel="noopener" data-i="f3v"></a></div>
+      <div class="ic sea"><img data-ic="pin" alt=""><div><b data-i="f1"></b><span data-i="f1v"></span></div></div>
+      <div class="ic sea"><img data-ic="clock" alt=""><div><b data-i="f2"></b><span data-i="f2v"></span><br><span data-i="f2w"></span></div></div>
+      <a class="ic wag" id="waBox" href="https://wa.me/972528018808" target="_blank" rel="noopener"><img data-ic="wa" alt=""><div><b data-i="f3"></b><span data-i="f3v"></span></div></a>
     </div>
   </section>
   <section id="moran">
@@ -207,6 +208,7 @@ section{padding:34px 0 10px}
 <script src="img2.js"></script>
 <script src="img3.js"></script>
 <script src="img4.js"></script>
+<script src="img5.js"></script>
 <script>
 const U=n=>window.IMG[n];
 const T={
@@ -217,7 +219,7 @@ he:{name:"מורן בחצר",tag:"אוכל רחוב עם אופי. הקפה הו
  mT:"התפריט של החצר",mS:"כל מנה באיור קומיקס.",mF:"שמות המנות והתיאורים הם דוגמה. האיורים נוצרו בהשראת המנות של מורן.",
  all:"הכל",k1:"כריכים",k2:"מתוקים",k3:"סלטים",k4:"מאפים",
  gT:"מי עומדת מאחורי הדלפק",gS:"היי, אני מורן. תבואו רעבים, תלכו שמחים.",igS:"עקבו אחרי הספיישלים היומיים",igB:"לעמוד באינסטגרם",
- fT:"איך מגיעים",f1:"כתובת",f1v:"ההדרים 6, אשקלון",f2:"שעות",f2v:"ב׳ - ה׳ 08:30-16:00",f2w:"ו׳ 08:00-13:30",f3:"הזמנות",f3v:"וואטסאפ 052-801-8808",
+ fT:"איך מגיעים",f1:"כתובת",f1v:"ההדרים 6, אשקלון",f2:"שעות",f2v:"ב׳ - ה׳ 08:30-16:00",f2w:"ו׳ 08:00-13:30",f3:"הזמנות",f3v:"שלחו הודעה בוואטסאפ",
  note:"הדף הוא הדגמה. המנות, התיאורים והמשפטים ממורן הם דוגמה בלבד. הלוגו הוא מהעמוד של מורן באינסטגרם, והאיורים נוצרו בהשראת העמוד.",
  mood:["עייף/ה מהחיים","רעב/ה כמו זאב","בא לי מתוק","משהו קליל","תפתיעו אותי"],sub:["צריך חיבוק חם","בלי חצאי מידות","משהו על הלב","רענן ופשוט","מזל טוב"]},
 en:{name:"Moran in the Courtyard",tag:"Street food with character. Coffee is the start, the food is the story.",c1:"Coffee",c2:"Daily specials",c3:"Courtyard in Ashkelon",
@@ -227,7 +229,7 @@ en:{name:"Moran in the Courtyard",tag:"Street food with character. Coffee is the
  mT:"The courtyard menu",mS:"Every dish as a comic illustration.",mF:"Dish names and descriptions are samples. The illustrations are inspired by Moran's dishes.",
  all:"All",k1:"Sandwiches",k2:"Sweet",k3:"Salads",k4:"Pastries",
  gT:"Who is behind the counter",gS:"Hi, I'm Moran. Come hungry, leave happy.",igS:"Follow the daily specials",igB:"Open Instagram",
- fT:"Find us",f1:"Address",f1v:"HaHadarim 6, Ashkelon",f2:"Hours",f2v:"Mon - Thu 08:30-16:00",f2w:"Fri 08:00-13:30",f3:"Orders",f3v:"WhatsApp 052-801-8808",
+ fT:"Find us",f1:"Address",f1v:"HaHadarim 6, Ashkelon",f2:"Hours",f2v:"Mon - Thu 08:30-16:00",f2w:"Fri 08:00-13:30",f3:"Orders",f3v:"Send a WhatsApp message",
  note:"This page is a demo. Dishes, descriptions and Moran's quotes are samples only. The logo comes from Moran's Instagram page, and the illustrations were inspired by it.",
  mood:["Tired of life","Hungry like a wolf","Sweet tooth","Something light","Surprise me"],sub:["Needs a warm hug","No half measures","Something for the heart","Fresh and simple","Feeling lucky"]}
 };
