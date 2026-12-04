@@ -169,7 +169,6 @@ section{padding:34px 0 10px}
           <h3 id="dN"></h3>
           <p id="dD"></p>
           <div class="quote"><span id="dQ"></span><i data-i="moran"></i></div>
-          <a class="btn main" id="wa" target="_blank" rel="noopener" style="margin-top:12px;width:100%"></a>
           <button class="btn" id="again" type="button" style="margin-top:10px;width:100%" data-i="again"></button>
         </div>
       </div>
@@ -279,8 +278,7 @@ function pick(i){
  requestAnimationFrame(setup);
 }
 function fillInfo(){const x=cur[lang],t=T[lang];
- $("dN").textContent=x[0];$("dD").textContent=x[1];$("dQ").textContent="“"+x[2]+"”";
- const w=$("wa");w.innerHTML='<img class="i" alt="" src="'+U("chat.webp")+'"> '+t.wa;w.href="https://wa.me/972528018808?text="+encodeURIComponent((lang==="he"?"היי מורן, הגעתי מהדף שלך! אשמח ל":"Hi Moran, I came from your page! I'd like the ")+x[0]);}
+ $("dN").textContent=x[0];$("dD").textContent=x[1];$("dQ").textContent="“"+x[2]+"”";}
 function setup(){
  const cv=$("cv"),sc=$("sc"),r=sc.getBoundingClientRect(),d=window.devicePixelRatio||1;
  cv.width=r.width*d;cv.height=r.height*d;ctx=cv.getContext("2d");ctx.setTransform(d,0,0,d,0,0);
