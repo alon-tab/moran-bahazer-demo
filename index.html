@@ -7,7 +7,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="מורן בחצר">
 <meta property="og:title" content="הדגמה: מורן בחצר | אוכל רחוב עם אופי">
-<meta property="og:description" content="דף הדגמה ולא האתר הרשמי של מורן בחצר: בחרו מצב רוח, גרדו את הקלף וגלו את הספיישל.">
+<meta property="og:description" content="דף קונספט ולא האתר הרשמי של מורן בחצר: התפריט שלה, בחרו מצב רוח וגרדו את הקלף.">
 <meta property="og:url" content="https://alon-tab.github.io/moran-bahazer-demo/">
 <meta property="og:image" content="https://alon-tab.github.io/moran-bahazer-demo/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="he_IL">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="הדגמה: מורן בחצר | אוכל רחוב עם אופי">
-<meta name="twitter:description" content="דף הדגמה ולא האתר הרשמי: בחרו מצב רוח, גרדו את הקלף וגלו את הספיישל.">
+<meta name="twitter:description" content="דף קונספט ולא האתר הרשמי: התפריט של מורן, בחרו מצב רוח וגרדו את הקלף.">
 <meta name="twitter:image" content="https://alon-tab.github.io/moran-bahazer-demo/og.jpg">
 <style>
 :root{--bg:#f8efe0;--bg2:#f1e3c7;--card:#fffaf0;--ink:#2e2018;--mute:#6f5b4b;--line:#2e2018;--acc:#c8553d;--acc2:#6b7a3a;--gold:#e8b04a;--dot:rgba(200,85,61,.13);--shadow:#2e2018}
@@ -107,7 +107,7 @@ section{padding:26px 0 8px}
 .dish h4{margin:0;font-size:15px;line-height:1.2}
 .dish small{display:block;margin-top:4px;font-size:12.5px;color:var(--mute);line-height:1.35}
 .dish .tp{font-size:11px;font-weight:800;color:var(--acc2);margin-top:5px}
-.flipnote{font-size:13px;color:var(--mute);margin-top:12px}
+.hd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.pr{flex:none;font-weight:900;font-size:14px;background:var(--gold);color:#2e2018;border:2px solid #2e2018;border-radius:8px;padding:0 7px;white-space:nowrap;direction:ltr;unicode-bidi:isolate}.dish small{white-space:pre-line}.dish .sp{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:900;background:var(--acc);color:#fff;border-radius:6px;padding:1px 7px}.noim{height:34px;background-color:var(--gold);background-image:radial-gradient(rgba(46,32,24,.28) 1.5px,transparent 1.7px);background-size:9px 9px;border-bottom:3px solid var(--line)}.dish{min-height:0}.info .ip{display:inline-block;margin:6px 0 0;font-weight:900;font-size:20px;background:var(--gold);color:#2e2018;border:3px solid #2e2018;border-radius:10px;padding:0 10px;direction:ltr;unicode-bidi:isolate}.info p{white-space:pre-line}.flipnote{font-size:13px;color:var(--mute);margin-top:12px}
 /* gallery */
 .gal{columns:2;column-gap:14px}
 @media(min-width:760px){.gal{columns:4}}
@@ -167,7 +167,7 @@ section{padding:26px 0 8px}
           <p class="hint" id="hint" data-i="hint"></p>
         </div>
         <div class="info ph" id="info">
-          <h3 id="dN"></h3>
+          <h3 id="dN"></h3><span class="ip" id="dP"></span>
           <p id="dD"></p>
                     <button class="btn" id="again" type="button" style="margin-top:10px;width:100%" data-i="again"></button>
         </div>
@@ -214,45 +214,31 @@ section{padding:26px 0 8px}
 const U=n=>window.IMG[n];
 const T={
 he:{name:"מורן בחצר",tag:"ברוכים הבאים לחצר שלי. הקפה הוא ההתחלה, האוכל הוא הסיפור.",c1:"קפה",c2:"ספיישלים יומיים מתחלפים",c3:"ההדרים 6, אשקלון",
- cta1:"מה הספיישל שלי היום?",cta2:"לאינסטגרם",n1:"בחירה",n2:"תפריט",n3:"איך מגיעים",n4:"מורן",
- pT:"איך אתם מרגישים היום?",pS:"בחרו מצב רוח וגרדו את הקלף",hint:"גרדו עם האצבע, זה לא ישבר",flipH:"הקישו על התמונה כדי לראות את הצילום האמיתי",
- inv:"דוגמה",moran:"מורן",again:"מצב רוח אחר",tc:"איור",tp:"צילום מהאינסטגרם",wa:"להזמין בוואטסאפ",
- mT:"התפריט של החצר",mS:"כל מנה באיור קומיקס.",
- all:"הכל",k1:"כריכים",k2:"מתוקים",k3:"סלטים",k4:"מאפים",k5:"שתייה",k6:"תוספות",
+ cta1:"מה בא לי היום?",cta2:"לאינסטגרם",n1:"בחירה",n2:"תפריט",n3:"איך מגיעים",n4:"מורן",
+ pT:"איך אתם מרגישים היום?",pS:"בחרו מצב רוח וגרדו את הקלף",hint:"גרדו עם האצבע, זה לא ישבר",
+ moran:"מורן",again:"מצב רוח אחר",tc:"איור",mon:"ספיישל בימי שני",
+ mT:"התפריט של החצר",mS:"התפריט של מורן, מחירים בשקלים. האיורים הם קומיקס ולא צילומים של המנות.",
+ all:"הכל",k1:"כריכים ומנות",k2:"טוסטים",k3:"מאפים",k4:"שתייה חמה וקרה",k5:"שייקים",k6:"סלטים",
  gT:"מי עומדת מאחורי הדלפק",gS:"ברוכים הבאים לחצר שלי. עגלת קפה, לא מה שחשבתם.",igS:"עקבו אחרי הספיישלים היומיים",igB:"לעמוד באינסטגרם",
  fT:"איך מגיעים",f1:"כתובת",f1v:"ההדרים 6, אשקלון",f1h:"הקישו לניווט",navT:"לנווט עם",cancel:"ביטול",f2:"שעות",f2v:"ב׳ - ה׳ 08:30-16:00",f2w:"ו׳ 08:00-13:30",f3:"הזמנות",f3v:"שלחו הודעה בוואטסאפ",
- note:"זהו דף הדגמה ולא האתר הרשמי של מורן בחצר. שמות המנות והתיאורים הם דוגמה בלבד. הלוגו מהעמוד של מורן באינסטגרם והאיורים נוצרו בהשראתו.",
+ note:"זהו דף קונספט ולא האתר הרשמי של מורן בחצר. התפריט והמחירים הם התפריט של מורן כפי שנמסר לנו וייתכן שהם השתנו. הלוגו מהעמוד של מורן באינסטגרם והאיורים נוצרו בהשראתו.",
  mood:["עייף/ה מהחיים","רעב/ה כמו זאב","בא לי מתוק","משהו קליל","תפתיעו אותי"],sub:["צריך חיבוק חם","בלי חצאי מידות","משהו על הלב","רענן ופשוט","מזל טוב"]},
 en:{name:"Moran in the Courtyard",tag:"Welcome to my courtyard. Coffee is the start, the food is the story.",c1:"Coffee",c2:"Rotating daily specials",c3:"HaHadarim 6, Ashkelon",
- cta1:"What's my special today?",cta2:"Instagram",n1:"Pick",n2:"Menu",n3:"Find us",n4:"Moran",
- pT:"How are you feeling today?",pS:"Pick a mood and scratch the card",hint:"Scratch with your finger, it won't break",flipH:"Tap the picture to see the real photo",
- inv:"Sample",moran:"Moran",again:"Another mood",tc:"Illustration",tp:"Instagram photo",wa:"Order on WhatsApp",
- mT:"The courtyard menu",mS:"Every dish as a comic illustration.",
- all:"All",k1:"Sandwiches",k2:"Sweet",k3:"Salads",k4:"Pastries",k5:"Drinks",k6:"Extras",
+ cta1:"What do I feel like today?",cta2:"Instagram",n1:"Pick",n2:"Menu",n3:"Find us",n4:"Moran",
+ pT:"How are you feeling today?",pS:"Pick a mood and scratch the card",hint:"Scratch with your finger, it won't break",
+ moran:"Moran",again:"Another mood",tc:"Illustration",mon:"Monday special",
+ mT:"The courtyard menu",mS:"Moran's menu, prices in shekels. Illustrations are comic art, not photos of the dishes.",
+ all:"All",k1:"Sandwiches & dishes",k2:"Toasts",k3:"Pastries",k4:"Hot & cold drinks",k5:"Shakes",k6:"Salads",
  gT:"Who is behind the counter",gS:"Welcome to my courtyard. A coffee cart, not what you thought.",igS:"Follow the daily specials",igB:"Open Instagram",
  fT:"Find us",f1:"Address",f1v:"HaHadarim 6, Ashkelon",f1h:"Tap to navigate",navT:"Navigate with",cancel:"Cancel",f2:"Hours",f2v:"Mon - Thu 08:30-16:00",f2w:"Fri 08:00-13:30",f3:"Orders",f3v:"Send a WhatsApp message",
- note:"This is a demo page, not Moran's official website. Dish names and descriptions are samples only. The logo comes from Moran's Instagram page and the illustrations were inspired by it.",
+ note:"This is a concept page, not Moran's official website. The menu and prices are Moran's menu as it was given to us and may have changed. The logo comes from Moran's Instagram page and the illustrations were inspired by it.",
  mood:["Tired of life","Hungry like a wolf","Sweet tooth","Something light","Surprise me"],sub:["Needs a warm hug","No half measures","Something for the heart","Fresh and simple","Feeling lucky"]}
 };
-const D=[
- {id:9,t:"p",c:"k1",he:["פלטברד חצר","בצל סגול, פלפל חריף, פטה וזיתים על בצק פריך.","זה בדיוק מה שחיפשת. תשבו, אני מכינה."],en:["Courtyard flatbread","Red onion, hot pepper, feta and olives on a crisp base.","Exactly what you were looking for. Sit down, I'm on it."]},
- {id:10,c:"k1",he:["באגט בשר בגריל","בשר צלוי, עגבניות שרי ועשבים בתוך באגט חם.","אצלי לא יוצאים רעבים. מבטיחה."],en:["Grilled meat baguette","Roast meat, cherry tomatoes and herbs in a warm baguette.","Nobody leaves hungry here. Promise."]},
- {id:8,c:"k1",he:["כריך חריף","רוטב אדום חריף ועשבים טריים בלחם פריך.","קצת חריף, הרבה אופי."],en:["Spicy sandwich","Spicy red sauce and fresh herbs in crusty bread.","A little heat, a lot of character."]},
- {id:7,c:"k1",he:["טוסט גבינה קלוי","שלוש שכבות, גבינה ועשבים, קלוי עד שהוא זהוב.","זה החיבוק שחיפשת. תשבו, אני מכינה."],en:["Toasted cheese sandwich","Layers of cheese and herbs, toasted golden.","That's the hug you needed. Sit down, I'm on it."]},
- {id:11,c:"k2",he:["טוסט דבש ושקדים","פרוסה קלויה עם דבש וצנוברים מהצנצנת.","מגיע לך. אל תתווכח/י."],en:["Honey and almond toast","Toasted slice with honey and nuts from the jar.","You deserve it. Don't argue."]},
- {id:15,c:"k3",he:["סלט חצר","ירקות טריים, תירס, גבינה לבנה וזיתים עם לימון.","פשוט, טרי ובלי רעש. כמו בוקר טוב."],en:["Courtyard salad","Fresh veggies, corn, white cheese and olives with lemon.","Simple, fresh, no noise. Like a good morning."]},
- {id:5,c:"k4",he:["לחמנייה חמה","לחמנייה טרייה שיוצאת חמה מהאפייה.","ריח של בית."],en:["Warm bun","A fresh bun straight out of the oven.","Smells like home."]},
- {id:20,c:"k5",he:["קפה הפוך","קפה חם עם חלב מוקצף, לבוקר שמתחיל נכון.",""],en:["Flat white","Hot coffee with steamed milk, for a morning that starts right.",""]},
- {id:21,c:"k5",he:["אייס קפה","קפה קר עם קרח וחלב בכוס גבוהה.",""],en:["Iced coffee","Cold coffee with ice and milk in a tall glass.",""]},
- {id:22,c:"k5",he:["לימונדה בזיליקום","לימון סחוט, קרח ועלי בזיליקום טריים.",""],en:["Basil lemonade","Fresh squeezed lemon, ice and fresh basil leaves.",""]},
- {id:23,c:"k2",he:["עוגיית שוקולד","עוגייה עבה עם נתחי שוקולד, אפויה טרייה.",""],en:["Chocolate cookie","A thick cookie with chocolate chunks, freshly baked.",""]},
- {id:24,c:"k1",he:["כריך חביתה ובזיליקום","ביצת עין, גבינה נמסה ובזיליקום בתוך בגט חם.",""],en:["Egg and basil sandwich","Fried egg, melted cheese and basil in a warm baguette.",""]},
- {id:25,c:"k6",he:["שום בדבש וצ׳ילי","שום כבוש בדבש עם פתיתי צ׳ילי, לצד כל כריך.",""],en:["Garlic in honey and chili","Garlic cloves in honey with chili flakes, on the side of any sandwich.",""]},
- {id:6,c:"k4",he:["מאפה גבינה מקופל","בצק מקופל עם גבינה נמסה בפנים.","תיזהרו, זה חם."],en:["Folded cheese pastry","Folded dough with melted cheese inside.","Careful, it's hot."]}
-];
-const MOOD=[7,10,11,15,null];
+const D=[{"id": "gabetta", "c": "k1", "img": "d_gabetta.webp", "p": 55, "mon": 1, "he": ["ג'בטה מחמצת קציצות ירק", ""], "en": ["Sourdough ciabatta with veggie patties", ""]}, {"id": "tunisian", "c": "k1", "img": "d_tunisian.webp", "p": 55, "mon": 0, "he": ["באגט טוניסאי", ""], "en": ["Tunisian baguette", ""]}, {"id": "bshak", "c": "k1", "img": "d_bshak.webp", "p": 45, "mon": 0, "he": ["באגט שקשוקה", ""], "en": ["Shakshuka baguette", ""]}, {"id": "pan", "c": "k1", "img": "d_pan.webp", "p": 60, "mon": 0, "he": ["מחבת שקשוקה", "מגיע עם לחם"], "en": ["Shakshuka pan", "Comes with bread"]}, {"id": "omelette", "c": "k1", "img": "d_omelette.webp", "p": 50, "mon": 0, "he": ["ג'בטה חביתית ירק", ""], "en": ["Veggie omelette ciabatta", ""]}, {"id": "protein45", "c": "k1", "img": null, "p": 60, "mon": 0, "he": ["ארבעים וחמש גרם חלבון במחמצת", ""], "en": ["Forty-five grams of protein on sourdough", ""]}, {"id": "dreams", "c": "k2", "img": "d_dreams.webp", "p": 60, "mon": 0, "he": ["טוסט החלומות", "חמאה חומה מלוחה קרם קונפי שום ובזיליקום\nגבינת עיזים ופרמזן\nמגיע עם רוטב זהב נוזלי"], "en": ["The Dreams Toast", "Salted brown butter, garlic confit cream and basil\nGoat cheese and parmesan\nComes with a liquid gold sauce"]}, {"id": "cheddar", "c": "k2", "img": "d_cheddar.webp", "p": 60, "mon": 0, "he": ["טוסט צ'דר נמתח", "עם מטבל מרק בצל"], "en": ["Stretchy cheddar toast", "With onion soup dip"]}, {"id": "croissant", "c": "k3", "img": "d_croissant.webp", "p": 22, "mon": 0, "he": ["קוראסון משתנה", ""], "en": ["Changing croissant", ""]}, {"id": "basque", "c": "k3", "img": "d_basque.webp", "p": 48, "mon": 0, "he": ["באסקית", ""], "en": ["Basquit (Basque cheesecake)", ""]}, {"id": "hafuch_s", "c": "k4", "img": "d_flat.webp", "p": 12, "mon": 0, "he": ["הפוך קטן", ""], "en": ["Small hafuch (latte)", ""]}, {"id": "hafuch_l", "c": "k4", "img": "d_flat.webp", "p": 14, "mon": 0, "he": ["הפוך גדול", ""], "en": ["Large hafuch (latte)", ""]}, {"id": "iced", "c": "k4", "img": "d_iced.webp", "p": 16, "mon": 0, "he": ["קפה קר", ""], "en": ["Iced coffee", ""]}, {"id": "americano", "c": "k4", "img": "d_americano.webp", "p": 14, "mon": 0, "he": ["אמריקנו קר", ""], "en": ["Iced americano", ""]}, {"id": "esp_s", "c": "k4", "img": "d_espresso.webp", "p": 10, "mon": 0, "he": ["אספרסו קצר", ""], "en": ["Short espresso", ""]}, {"id": "esp_d", "c": "k4", "img": "d_espresso.webp", "p": 12, "mon": 0, "he": ["אספרסו כפול", ""], "en": ["Double espresso", ""]}, {"id": "sweet", "c": "k4", "img": null, "p": 12, "mon": 0, "he": ["שתייה מתוקה", ""], "en": ["Sweet drink", ""]}, {"id": "soda", "c": "k4", "img": null, "p": 10, "mon": 0, "he": ["מים סודה", ""], "en": ["Soda water", ""]}, {"id": "shake", "c": "k5", "img": "d_shake.webp", "p": 38, "mon": 0, "he": ["שייק חלבון", "תות - בננה - צייה\nמלון - תמר - טחינה חמאת בוטנים"], "en": ["Protein shake", "Strawberry - banana - chia\nMelon - date - tahini peanut butter"]}, {"id": "caesar", "c": "k6", "img": "d_caesar.webp", "p": 55, "mon": 0, "he": ["סלט קיסר", ""], "en": ["Caesar salad", ""]}, {"id": "psalad", "c": "k6", "img": "d_protein.webp", "p": 60, "mon": 0, "he": ["סלט חלבון", "קינואה עדשים ירקות טחינה ביצים"], "en": ["Protein salad", "Quinoa, lentils, vegetables, tahini, eggs"]}];
+const MOOD=["cheddar","pan","basque","caesar",null];
 const E=["tired","hungry","sweet","light","surprise"];
 const $=id=>document.getElementById(id);
+const PR=(p)=>lang==="he"?p+" \u20AA":"\u20AA"+p;
 let lang="he",theme="day",cat="all",cur=null,drawing=false,revealed=false,moves=0,ctx;
 const ST={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 function dish(id){return D.find(d=>d.id===id)}
@@ -274,19 +260,20 @@ function renderFilters(){const t=T[lang],f=$("fl");f.innerHTML="";
  ["all","k1","k2","k3","k4","k5","k6"].forEach(k=>{const b=document.createElement("button");b.type="button";b.textContent=t[k];if(k===cat)b.className="on";b.onclick=()=>{cat=k;renderFilters();renderGrid()};f.appendChild(b)})}
 function renderGrid(){const t=T[lang],g=$("grid");g.innerHTML="";
  D.filter(d=>cat==="all"||d.c===cat).forEach(d=>{const x=d[lang],a=document.createElement("div");a.className="dish";
-  a.innerHTML=`<div class="im"><div><img src="${U('c'+d.id+'.jpg')}" alt="${x[0]}" loading="lazy"></div></div><div class="tx"><h4>${x[0]}</h4><small>${x[1]}</small><div class="tp">${t[d.c]}</div></div>`;
+  const im=d.img?`<div class="im"><div><img src="${U(d.img)}" alt="${x[0]}" loading="lazy"></div></div>`:'<div class="noim"></div>';
+  a.innerHTML=im+`<div class="tx"><div class="hd"><h4>${x[0]}</h4><span class="pr">${PR(d.p)}</span></div>`+(x[1]?`<small>${x[1]}</small>`:"")+(d.mon?`<span class="sp">${t.mon}</span>`:"")+`<div class="tp">${t[d.c]}</div></div>`;
   g.appendChild(a)})}
 function pick(i){
- let id=MOOD[i];if(id===null){const o=D.map(d=>d.id).filter(x=>x!==25&&(!cur||x!==cur.id));id=o[Math.floor(Math.random()*o.length)]}
+ let id=MOOD[i];if(id===null){const o=D.filter(d=>d.img).map(d=>d.id).filter(x=>!cur||x!==cur.id);id=o[Math.floor(Math.random()*o.length)]}
  cur=dish(id);revealed=false;moves=0;
  $("stage").classList.add("on");$("info").classList.add("ph");$("tagc").classList.add("ph");$("hint").style.display="";
  $("flip").classList.remove("f");$("cv").classList.remove("gone");
- $("fc").src=U("c"+id+".jpg");
+ $("fc").src=U(cur.img);
  fillInfo();$("stage").scrollIntoView({behavior:"smooth",block:"center"});
  requestAnimationFrame(setup);
 }
 function fillInfo(){const x=cur[lang],t=T[lang];
- $("dN").textContent=x[0];$("dD").textContent=x[1];}
+ $("dN").textContent=x[0];$("dP").textContent=PR(cur.p);$("dD").textContent=x[1]+(cur.mon?(x[1]?"\n":"")+t.mon:"");$("dD").style.display=$("dD").textContent?"":"none";}
 function setup(){
  const cv=$("cv"),sc=$("sc"),r=sc.getBoundingClientRect(),d=window.devicePixelRatio||1;
  cv.width=r.width*d;cv.height=r.height*d;ctx=cv.getContext("2d");ctx.setTransform(d,0,0,d,0,0);
